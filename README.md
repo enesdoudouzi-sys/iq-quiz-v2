@@ -1,8 +1,11 @@
+Failed to create stream fd: Operation not permitted
+Failed to create stream fd: Operation not permitted
+Failed to create stream fd: Operation not permitted
 <div align="center">
 
 # 🧠 IQ Quiz
 
-**Full-Stack-Quiz-App mit 551 Fragen in 17 Kategorien, 3 Sprachen, 6 Jokern, Bestenliste und Tagesquiz.**
+**Full-Stack-Quiz-App mit 567 Fragen in 17 Kategorien, 3 Sprachen, 6 Jokern, Bestenliste und Tagesquiz.**
 *(Unterhaltung, kein wissenschaftlicher IQ-Test.)*
 
 [![Live](https://img.shields.io/badge/Live-Spielen-2563eb?style=for-the-badge&logo=github)](https://enesdoudouzi-sys.github.io/iq-quiz-v2)
@@ -21,7 +24,7 @@
 
 ## 📖 Was die App macht
 
-- **551 Fragen** in 17 Kategorien, auf **Deutsch, Englisch und Türkisch**
+- **567 Fragen** in 17 Kategorien, auf **Deutsch, Englisch und Türkisch**
 - Pro Runde **15 Fragen**, die immer schwerer werden, mit Timer
 - **6 Joker**, z. B. 50:50, Telefon, Publikum, Überspringen und Doppelte Chance
 - **IQ-Auswertung** am Ende
@@ -55,7 +58,7 @@ iq-quiz-v2/
 ├── android/                   → Android-Projekt (Capacitor), daraus entsteht das AAB
 ├── backend/                   → Server (Python)
 │   ├── main.py                → API-Endpunkte (/api/start, /api/antwort, /api/joker …)
-│   ├── daten/fragen.json      → alle 551 Fragen (hier neue Fragen eintragen)
+│   ├── daten/fragen.json      → alle 567 Fragen (hier neue Fragen eintragen)
 │   ├── fragen.py              → Fragen laden, Mischen, Schwierigkeit, Übersetzung
 │   ├── session_store.py       → laufende Spiele in der Datenbank
 │   ├── observability.py       → JSON-Logs und Prometheus-Metriken
@@ -162,7 +165,7 @@ Blöcke, die nur auf die Website gehören, stehen in `index.html` zwischen `<!--
 ## 🗺️ Roadmap
 
 - [x] Website, Android-App, itch.io
-- [x] 551 Fragen in 3 Sprachen, Tests, Sicherheit
+- [x] 567 Fragen in 3 Sprachen, Tests, Sicherheit
 - [ ] Google Play: geschlossener Test (12 Tester, 14 Tage), danach öffentlich
 - [ ] Dauerhafte Datenbank (Neon/Postgres) aktivieren
 - [ ] Neues Frontend in React + TypeScript live schalten
