@@ -5508,5 +5508,165 @@
 "12"
 ],
 "erklaerung": "Her ayın en az 28 günü vardır – yani 12'sinin de."
+},
+"726d642a3e": {
+"frage": "Hangi sayı sıradaki gelir: 2, 6, 12, 20, 30, …?",
+"antworten": [
+"36",
+"40",
+"42",
+"44"
+],
+"erklaerung": "Aradaki farklar 4, 6, 8 ve 10. Sıradaki fark 12 olduğundan cevap 42 olur."
+},
+"cc5593afff": {
+"frage": "Hangi sayı eksik: 3, 6, 11, 18, 27, …?",
+"antworten": [
+"36",
+"38",
+"40",
+"42"
+],
+"erklaerung": "Aradaki farklar ikişer artıyor: +3, +5, +7, +9. Sıradaki +11 olur ve sonuç 38 çıkar."
+},
+"f853231903": {
+"frage": "Hangisi diğerlerinden farklıdır: 8, 27, 64, 100?",
+"antworten": [
+"8",
+"27",
+"64",
+"100"
+],
+"erklaerung": "8, 27 ve 64 küp sayılardır (2³, 3³ ve 4³). 100 bir küp sayı değildir."
+},
+"68fdc8bf88": {
+"frage": "Bütün Norlar Limdir. Bütün Limler Tardır. Hangisi kesinlikle doğrudur?",
+"antworten": [
+"Bütün Tarlar Nordur.",
+"Bütün Norlar Tardır.",
+"Hiçbir Nor Tar değildir.",
+"Bazı Limler Nor değildir."
+],
+"erklaerung": "Her Nor Lim ve her Lim Tar ise, her Nor aynı zamanda Tardır."
+},
+"3c54ffc0c8": {
+"frage": "Hangi sayı sıradaki gelir: 1, 1, 2, 3, 5, 8, 13, …?",
+"antworten": [
+"18",
+"20",
+"21",
+"24"
+],
+"erklaerung": "Her sayı kendinden önceki iki sayının toplamıdır: 8 + 13 = 21."
+},
+"a3099a7253": {
+"frage": "Bir dikdörtgen 10 cm uzunluğunda ve 5 cm genişliğindedir. Alanı kaçtır?",
+"antworten": [
+"15 cm²",
+"30 cm²",
+"50 cm²",
+"100 cm²"
+],
+"erklaerung": "Dikdörtgenin alanı uzunluk × genişliktir: 10 × 5 = 50 cm²."
+},
+"525d936aed": {
+"frage": "1 ile 100 arasındaki kaç tam sayı 3 veya 5 ile tam bölünür?",
+"antworten": [
+"47",
+"48",
+"50",
+"53"
+],
+"erklaerung": "3 katı olan 33, 5 katı olan 20 sayı vardır. 15’in 6 katı iki kez sayılmıştır: 33 + 20 − 6 = 47."
+},
+"df635847b3": {
+"frage": "Bir tren 1,5 saatte 90 km gider. Ortalama hızı kaç km/saattir?",
+"antworten": [
+"45 km/sa",
+"60 km/sa",
+"75 km/sa",
+"90 km/sa"
+],
+"erklaerung": "Ortalama hız = yol ÷ zaman = 90 ÷ 1,5 = 60 km/sa."
+},
+"4bd34615ec": {
+"frage": "Bir karenin çevresi 36 cm’dir. Alanı kaçtır?",
+"antworten": [
+"36 cm²",
+"64 cm²",
+"81 cm²",
+"144 cm²"
+],
+"erklaerung": "Bir kenarı 36 ÷ 4 = 9 cm’dir. Alanı 9 × 9 = 81 cm²."
+},
+"4e05fae3cc": {
+"frage": "ZEKA kelimesinde kaç harf vardır?",
+"antworten": [
+"3",
+"4",
+"5",
+"6"
+],
+"erklaerung": "ZEKA dört harften oluşur."
+},
+"0ac81fa026": {
+"frage": "Bir küpün dışı kırmızıya boyanıp 27 eşit küçük küpe ayrılıyor. Tam olarak iki kırmızı yüzü olan kaç küçük küp vardır?",
+"antworten": [
+"8",
+"12",
+"16",
+"20"
+],
+"erklaerung": "Tam iki boyalı yüz, köşeler hariç kenarların ortasındaki parçalardadır. 3×3×3 küpte bu tür 12 küçük küp bulunur."
+},
+"c1af70ffa0": {
+"frage": "“MATEMATİK” kelimesinde A harfi kaç kez geçer?",
+"antworten": [
+"1",
+"2",
+"3",
+"4"
+],
+"erklaerung": "MATEMATİK kelimesinde A harfi iki kez geçer."
+},
+"3d72179a6b": {
+"frage": "Mira, Leon’dan büyüktür. Leon, Nuri’den büyüktür. En genç kimdir?",
+"antworten": [
+"Mira",
+"Leon",
+"Nuri",
+"Belirlenemez."
+],
+"erklaerung": "Mira > Leon > Nuri sıralamasına göre en genç Nuri’dir."
+},
+"3d4e9fd3a5": {
+"frage": "80 avroluk bir ürüne yüzde 25 indirim yapılıyor. Yeni fiyatı kaç avrodur?",
+"antworten": [
+"55 avro",
+"60 avro",
+"65 avro",
+"70 avro"
+],
+"erklaerung": "80 avronun yüzde 25’i 20 avrodur. 80 − 20 = 60 avro."
+},
+"07234717a8": {
+"frage": "Bir baba bugün oğlunun yaşının dört katıdır. 20 yıl sonra yaşının yalnızca iki katı olacaktır. Oğlu bugün kaç yaşındadır?",
+"antworten": [
+"5",
+"10",
+"15",
+"20"
+],
+"erklaerung": "Oğul x yaşındaysa 4x + 20 = 2(x + 20) olur ve buradan x = 10 çıkar."
+},
+"f8a72e7b5e": {
+"frage": "Saat 3:30’u gösteriyor. Akrep ile yelkovan arasındaki küçük açı kaç derecedir?",
+"antworten": [
+"60°",
+"75°",
+"90°",
+"105°"
+],
+"erklaerung": "Yelkovan 180°’dedir. Akrep 3,5 × 30° = 105° konumundadır. Aralarındaki fark 75°’dir."
 }
 }

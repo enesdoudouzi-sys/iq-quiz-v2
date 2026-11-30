@@ -7712,5 +7712,229 @@
   "richtig": "D",
   "erklaerung": "Jeder Monat hat mindestens 28 Tage – also alle 12.",
   "seq": null
+ },
+ {
+  "kategorie": "Logik & Zahlenfolgen",
+  "schwierigkeit": 1,
+  "frage": "Welche Zahl setzt die Folge fort: 2, 6, 12, 20, 30, …?",
+  "antworten": {
+   "A": "36",
+   "B": "40",
+   "C": "42",
+   "D": "44"
+  },
+  "richtig": "C",
+  "erklaerung": "Die Abstände sind 4, 6, 8 und 10. Als Nächstes kommt +12, also 42.",
+  "seq": null
+ },
+ {
+  "kategorie": "Logik & Zahlenfolgen",
+  "schwierigkeit": 2,
+  "frage": "Welche Zahl fehlt: 3, 6, 11, 18, 27, …?",
+  "antworten": {
+   "A": "36",
+   "B": "38",
+   "C": "40",
+   "D": "42"
+  },
+  "richtig": "B",
+  "erklaerung": "Die Abstände steigen um 2: +3, +5, +7, +9. Als Nächstes folgt +11, also 38.",
+  "seq": null
+ },
+ {
+  "kategorie": "Logik & Zahlenfolgen",
+  "schwierigkeit": 2,
+  "frage": "Welche Zahl passt nicht zu den anderen: 8, 27, 64, 100?",
+  "antworten": {
+   "A": "8",
+   "B": "27",
+   "C": "64",
+   "D": "100"
+  },
+  "richtig": "D",
+  "erklaerung": "8, 27 und 64 sind Kubikzahlen (2³, 3³ und 4³). 100 ist keine Kubikzahl.",
+  "seq": null
+ },
+ {
+  "kategorie": "Logik & Zahlenfolgen",
+  "schwierigkeit": 3,
+  "frage": "Alle Nors sind Lims. Alle Lims sind Tars. Was muss stimmen?",
+  "antworten": {
+   "A": "Alle Tars sind Nors.",
+   "B": "Alle Nors sind Tars.",
+   "C": "Kein Nor ist ein Tar.",
+   "D": "Einige Lims sind keine Nors."
+  },
+  "richtig": "B",
+  "erklaerung": "Wenn jeder Nor ein Lim und jeder Lim ein Tar ist, dann ist jeder Nor auch ein Tar.",
+  "seq": null
+ },
+ {
+  "kategorie": "Logik & Zahlenfolgen",
+  "schwierigkeit": 3,
+  "frage": "Welche Zahl setzt die Folge fort: 1, 1, 2, 3, 5, 8, 13, …?",
+  "antworten": {
+   "A": "18",
+   "B": "20",
+   "C": "21",
+   "D": "24"
+  },
+  "richtig": "C",
+  "erklaerung": "Jede Zahl ist die Summe der beiden vorherigen: 8 + 13 = 21.",
+  "seq": null
+ },
+ {
+  "kategorie": "Mathematik",
+  "schwierigkeit": 1,
+  "frage": "Ein Rechteck ist 10 cm lang und 5 cm breit. Wie groß ist seine Fläche?",
+  "antworten": {
+   "A": "15 cm²",
+   "B": "30 cm²",
+   "C": "50 cm²",
+   "D": "100 cm²"
+  },
+  "richtig": "C",
+  "erklaerung": "Die Fläche eines Rechtecks ist Länge × Breite: 10 × 5 = 50 cm².",
+  "seq": null
+ },
+ {
+  "kategorie": "Mathematik",
+  "schwierigkeit": 2,
+  "frage": "Wie viele ganze Zahlen von 1 bis 100 sind durch 3 oder durch 5 teilbar?",
+  "antworten": {
+   "A": "47",
+   "B": "48",
+   "C": "50",
+   "D": "53"
+  },
+  "richtig": "A",
+  "erklaerung": "Es gibt 33 Vielfache von 3 und 20 von 5. Die 6 Vielfachen von 15 wurden doppelt gezählt: 33 + 20 − 6 = 47.",
+  "seq": null
+ },
+ {
+  "kategorie": "Mathematik",
+  "schwierigkeit": 2,
+  "frage": "Ein Zug fährt 90 km in 1,5 Stunden. Wie hoch ist seine Durchschnittsgeschwindigkeit?",
+  "antworten": {
+   "A": "45 km/h",
+   "B": "60 km/h",
+   "C": "75 km/h",
+   "D": "90 km/h"
+  },
+  "richtig": "B",
+  "erklaerung": "Durchschnittsgeschwindigkeit = Strecke ÷ Zeit = 90 ÷ 1,5 = 60 km/h.",
+  "seq": null
+ },
+ {
+  "kategorie": "Mathematik",
+  "schwierigkeit": 3,
+  "frage": "Ein Quadrat hat einen Umfang von 36 cm. Wie groß ist seine Fläche?",
+  "antworten": {
+   "A": "36 cm²",
+   "B": "64 cm²",
+   "C": "81 cm²",
+   "D": "144 cm²"
+  },
+  "richtig": "C",
+  "erklaerung": "Eine Seite ist 36 ÷ 4 = 9 cm lang. Die Fläche ist 9 × 9 = 81 cm².",
+  "seq": null
+ },
+ {
+  "kategorie": "Konzentration",
+  "schwierigkeit": 1,
+  "frage": "Wie viele Buchstaben hat das Wort INTELLIGENZ?",
+  "antworten": {
+   "A": "10",
+   "B": "11",
+   "C": "12",
+   "D": "13"
+  },
+  "richtig": "B",
+  "erklaerung": "INTELLIGENZ besteht aus 11 Buchstaben.",
+  "seq": null
+ },
+ {
+  "kategorie": "Konzentration",
+  "schwierigkeit": 2,
+  "frage": "Ein Würfel wird außen vollständig rot angemalt und dann in 27 gleich große kleine Würfel geteilt. Wie viele kleine Würfel haben genau zwei rote Seiten?",
+  "antworten": {
+   "A": "8",
+   "B": "12",
+   "C": "16",
+   "D": "20"
+  },
+  "richtig": "B",
+  "erklaerung": "Genau zwei rote Seiten liegen an den Kanten, aber nicht an den Ecken. Bei einem 3×3×3-Würfel gibt es 12 solche Kantenmittelstücke.",
+  "seq": null
+ },
+ {
+  "kategorie": "Konzentration",
+  "schwierigkeit": 2,
+  "frage": "Wie oft kommt der Buchstabe A in „MATHEMATIK“ vor?",
+  "antworten": {
+   "A": "1",
+   "B": "2",
+   "C": "3",
+   "D": "4"
+  },
+  "richtig": "B",
+  "erklaerung": "MATHEMATIK enthält den Buchstaben A zweimal.",
+  "seq": null
+ },
+ {
+  "kategorie": "Logik & Zahlenfolgen",
+  "schwierigkeit": 2,
+  "frage": "Mira ist älter als Leon. Leon ist älter als Nuri. Wer ist am jüngsten?",
+  "antworten": {
+   "A": "Mira",
+   "B": "Leon",
+   "C": "Nuri",
+   "D": "Das lässt sich nicht bestimmen."
+  },
+  "richtig": "C",
+  "erklaerung": "Aus Mira > Leon > Nuri folgt, dass Nuri am jüngsten ist.",
+  "seq": null
+ },
+ {
+  "kategorie": "Mathematik",
+  "schwierigkeit": 1,
+  "frage": "Ein Preis von 80 Euro wird um 25 Prozent reduziert. Wie viel kostet er danach?",
+  "antworten": {
+   "A": "55 Euro",
+   "B": "60 Euro",
+   "C": "65 Euro",
+   "D": "70 Euro"
+  },
+  "richtig": "B",
+  "erklaerung": "25 Prozent von 80 Euro sind 20 Euro. 80 − 20 = 60 Euro.",
+  "seq": null
+ },
+ {
+  "kategorie": "Logik & Zahlenfolgen",
+  "schwierigkeit": 3,
+  "frage": "Ein Vater ist heute viermal so alt wie sein Sohn. In 20 Jahren ist er nur noch doppelt so alt. Wie alt ist der Sohn heute?",
+  "antworten": {
+   "A": "5",
+   "B": "10",
+   "C": "15",
+   "D": "20"
+  },
+  "richtig": "B",
+  "erklaerung": "Ist der Sohn x Jahre alt, gilt 4x + 20 = 2(x + 20). Daraus folgt x = 10.",
+  "seq": null
+ },
+ {
+  "kategorie": "Konzentration",
+  "schwierigkeit": 3,
+  "frage": "Eine Uhr zeigt 3:30. Wie groß ist der kleinere Winkel zwischen Stunden- und Minutenzeiger?",
+  "antworten": {
+   "A": "60°",
+   "B": "75°",
+   "C": "90°",
+   "D": "105°"
+  },
+  "richtig": "B",
+  "erklaerung": "Der Minutenzeiger steht bei 180°. Der Stundenzeiger steht bei 3,5 × 30° = 105°. Die Differenz beträgt 75°.",
+  "seq": null
  }
 ]

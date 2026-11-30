@@ -5508,5 +5508,165 @@
 "12"
 ],
 "erklaerung": "Every month has at least 28 days – so all 12."
+},
+"726d642a3e": {
+"frage": "Which number comes next: 2, 6, 12, 20, 30, …?",
+"antworten": [
+"36",
+"40",
+"42",
+"44"
+],
+"erklaerung": "The gaps are 4, 6, 8, and 10. The next gap is 12, so the answer is 42."
+},
+"cc5593afff": {
+"frage": "Which number is missing: 3, 6, 11, 18, 27, …?",
+"antworten": [
+"36",
+"38",
+"40",
+"42"
+],
+"erklaerung": "The gaps increase by 2: +3, +5, +7, +9. Next is +11, giving 38."
+},
+"f853231903": {
+"frage": "Which number does not belong: 8, 27, 64, 100?",
+"antworten": [
+"8",
+"27",
+"64",
+"100"
+],
+"erklaerung": "8, 27, and 64 are cubes (2³, 3³, and 4³). 100 is not a cube."
+},
+"68fdc8bf88": {
+"frage": "All Nors are Lims. All Lims are Tars. What must be true?",
+"antworten": [
+"All Tars are Nors.",
+"All Nors are Tars.",
+"No Nor is a Tar.",
+"Some Lims are not Nors."
+],
+"erklaerung": "If every Nor is a Lim and every Lim is a Tar, then every Nor is also a Tar."
+},
+"3c54ffc0c8": {
+"frage": "Which number comes next: 1, 1, 2, 3, 5, 8, 13, …?",
+"antworten": [
+"18",
+"20",
+"21",
+"24"
+],
+"erklaerung": "Each number is the sum of the two before it: 8 + 13 = 21."
+},
+"a3099a7253": {
+"frage": "A rectangle is 10 cm long and 5 cm wide. What is its area?",
+"antworten": [
+"15 cm²",
+"30 cm²",
+"50 cm²",
+"100 cm²"
+],
+"erklaerung": "The area of a rectangle is length × width: 10 × 5 = 50 cm²."
+},
+"525d936aed": {
+"frage": "How many whole numbers from 1 to 100 are divisible by 3 or 5?",
+"antworten": [
+"47",
+"48",
+"50",
+"53"
+],
+"erklaerung": "There are 33 multiples of 3 and 20 of 5. The 6 multiples of 15 were counted twice: 33 + 20 − 6 = 47."
+},
+"df635847b3": {
+"frage": "A train travels 90 km in 1.5 hours. What is its average speed?",
+"antworten": [
+"45 km/h",
+"60 km/h",
+"75 km/h",
+"90 km/h"
+],
+"erklaerung": "Average speed = distance ÷ time = 90 ÷ 1.5 = 60 km/h."
+},
+"4bd34615ec": {
+"frage": "A square has a perimeter of 36 cm. What is its area?",
+"antworten": [
+"36 cm²",
+"64 cm²",
+"81 cm²",
+"144 cm²"
+],
+"erklaerung": "Each side is 36 ÷ 4 = 9 cm. The area is 9 × 9 = 81 cm²."
+},
+"4e05fae3cc": {
+"frage": "How many letters are in the word INTELLIGENCE?",
+"antworten": [
+"10",
+"11",
+"12",
+"13"
+],
+"erklaerung": "INTELLIGENCE has 11 letters."
+},
+"0ac81fa026": {
+"frage": "A cube is painted red on the outside, then divided into 27 equal small cubes. How many small cubes have exactly two red faces?",
+"antworten": [
+"8",
+"12",
+"16",
+"20"
+],
+"erklaerung": "Exactly two painted faces occur along edges, excluding corners. A 3×3×3 cube has 12 such edge-middle cubes."
+},
+"c1af70ffa0": {
+"frage": "How many times does the letter A appear in “MATHEMATICS”?",
+"antworten": [
+"1",
+"2",
+"3",
+"4"
+],
+"erklaerung": "The word MATHEMATICS contains the letter A twice."
+},
+"3d72179a6b": {
+"frage": "Mira is older than Leon. Leon is older than Nuri. Who is youngest?",
+"antworten": [
+"Mira",
+"Leon",
+"Nuri",
+"Cannot be determined."
+],
+"erklaerung": "From Mira > Leon > Nuri, Nuri is the youngest."
+},
+"3d4e9fd3a5": {
+"frage": "An item costing 80 euros is discounted by 25 percent. What is the new price?",
+"antworten": [
+"55 euros",
+"60 euros",
+"65 euros",
+"70 euros"
+],
+"erklaerung": "25 percent of 80 euros is 20 euros. 80 − 20 = 60 euros."
+},
+"07234717a8": {
+"frage": "A father is four times as old as his son today. In 20 years, he will be only twice as old. How old is the son today?",
+"antworten": [
+"5",
+"10",
+"15",
+"20"
+],
+"erklaerung": "If the son is x, then 4x + 20 = 2(x + 20), so x = 10."
+},
+"f8a72e7b5e": {
+"frage": "A clock shows 3:30. What is the smaller angle between the hour and minute hands?",
+"antworten": [
+"60°",
+"75°",
+"90°",
+"105°"
+],
+"erklaerung": "The minute hand is at 180°. The hour hand is at 3.5 × 30° = 105°. The difference is 75°."
 }
 }
