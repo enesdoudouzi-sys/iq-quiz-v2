@@ -9,6 +9,7 @@ interface Props {
   frage: Frage;
   ergebnis: AntwortErgebnis | null;
   zeitAus: boolean;
+  aktionLaedt: boolean;
   joker: Record<JokerTyp, boolean>;
   jokerHinweis: JokerErgebnis | null;
   entfernt: Buchstabe[];   // durch 50:50 entfernt
@@ -23,7 +24,7 @@ export function QuizScreen(p: Props) {
   const { t, frage, ergebnis, zeitAus } = p;
   const [zeit, setZeit] = useState(SEKUNDEN_PRO_FRAGE);
   const [gewaehlt, setGewaehlt] = useState<Buchstabe | null>(null);
-  const beantwortet = !!ergebnis || zeitAus;
+  const beantwortet = !!ergebnis || zeitAus || p.aktionLaedt;
 
   // Neue Frage: Timer und Auswahl zurücksetzen
   useEffect(() => { setZeit(SEKUNDEN_PRO_FRAGE); setGewaehlt(null); }, [frage.level]);
@@ -61,6 +62,9 @@ export function QuizScreen(p: Props) {
 
       {hinweis?.typ === "telefon" && (
         <p className="rounded-xl bg-card p-3 text-sm">📞 {t("telefon")} <b>{hinweis.tipp}</b></p>
+      )}
+      {hinweis?.typ === "doppel" && !ergebnis && (
+        <p role="status" className="rounded-xl bg-card p-3 text-sm">{t("nochmal")}</p>
       )}
       {hinweis?.typ === "publikum" && (
         <div className="rounded-xl bg-card p-3 text-sm">

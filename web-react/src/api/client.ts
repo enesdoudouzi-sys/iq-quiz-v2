@@ -22,8 +22,9 @@ const post = <T>(pfad: string, daten: unknown) =>
   request<T>(pfad, { method: "POST", body: JSON.stringify(daten) });
 
 export const api = {
-  start: (name: string, sprache: Sprache, modus: Modus) =>
-    post<StartAntwort>(modus === "daily" ? "/api/daily/start" : "/api/start", { name, sprache }),
+  start: (name: string, sprache: Sprache, modus: Modus, kategorie = "alle") =>
+    post<StartAntwort>(modus === "daily" ? "/api/daily/start" : "/api/start",
+      modus === "daily" ? { name, sprache } : { name, sprache, kategorie }),
 
   frage: (sessionId: string, level: number) => request<Frage>(`/api/frage/${sessionId}/${level}`),
 

@@ -63,7 +63,7 @@ iq-quiz-v2/
 │   ├── uebersetzungen/        → en.json, tr.json
 │   └── tests/                 → Automatische Tests (pytest)
 ├── deploy/helm/iq-quiz/       → Helm-Chart für Kubernetes (siehe deploy/README.md)
-└── web-react/                 → Neues Frontend in React + TypeScript + Tailwind + Vite (in Arbeit)
+└── web-react/                 → React-Vorschau unter /react/; die klassische App bleibt bis zur Funktionsparität auf der Hauptseite
 ```
 
 ## 🛠️ Tech-Stack
@@ -86,8 +86,8 @@ iq-quiz-v2/
 **Die richtige Antwort bleibt auf dem Server**
 Alles im Browser kann der Nutzer lesen. Deshalb schickt der Server nur Frage und Antwortmöglichkeiten. Ob eine Antwort richtig ist und welcher IQ herauskommt, berechnet nur der Server.
 
-**Highscores sind fälschungssicher**
-Jedes Spiel bekommt eine Session-ID. Ein Highscore lässt sich nur mit einer gültigen Session eintragen, und nur einmal pro Spiel. Der IQ kommt dabei aus der Session, nicht vom Client. Nach der ersten falschen Antwort wird das Ergebnis eingefroren.
+**Highscores werden serverseitig geprüft**
+Jedes Spiel bekommt eine Session-ID. Ein Ergebnis lässt sich nur mit einer gültigen Session und einmal pro Spiel eintragen. Punktzahl und Anzeigename kommen aus der Session, nicht aus der Anfrage. Tagesquiz-Ergebnisse können nur in die Tages-Bestenliste und normale Ergebnisse nur in die Gesamt-Bestenliste eingetragen werden. Nach der ersten falschen Antwort wird die Punktzahl eingefroren.
 
 **Rate-Limit**
 `slowapi` zählt die Anfragen pro IP-Adresse, z. B. höchstens 10 Spielstarts pro Minute. Bei mehr kommt der Fehler 429. Die IP kommt aus dem letzten Eintrag von `X-Forwarded-For`, den Render setzt, und lässt sich deshalb nicht fälschen. Hinter Cloudflare gilt `CF-Connecting-IP`, aber nur bei Anfragen, die nachweislich von Cloudflare kommen.

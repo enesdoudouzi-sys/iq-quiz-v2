@@ -422,15 +422,17 @@ def submit_daily(request: Request, req: DailySubmitRequest, db: Session = Depend
     session = sessions.get(req.session_id) if req.session_id else None
     if not session:
         raise HTTPException(400, "Ungueltige oder abgelaufene Spiel-Session")
+    if not session.get("daily"):
+        raise HTTPException(400, "Eine Tagesquiz-Session ist erforderlich")
     if session.get("daily_submitted"):
         raise HTTPException(400, "Bereits heute eingereicht")
-    session["daily_submitted"] = True
     # IQ aus der Session statt dem Client-Wert vertrauen
     verified_iq = session.get("final_iq", 85)
     verified_level = session.get("final_level", 0)
-    score = DailyScore(datum=today, name=req.name, iq=verified_iq, level=verified_level, erstellt=time.time())
+    score = DailyScore(datum=today, name=session["name"], iq=verified_iq, level=verified_level, erstellt=time.time())
     db.add(score)
     db.commit()
+    session["daily_submitted"] = True
     return {"ok": True}
 
 @app.get("/api/offline")
@@ -460,14 +462,16 @@ def post_highscore(request: Request, req: HighscoreRequest, db: Session = Depend
     session = sessions.get(req.session_id) if req.session_id else None
     if not session:
         raise HTTPException(400, "Ungueltige oder abgelaufene Spiel-Session")
+    if session.get("daily"):
+        raise HTTPException(400, "Tagesquiz-Ergebnisse gehören in die Tages-Bestenliste")
     if session.get("hs_submitted"):
         raise HTTPException(400, "Bereits gespeichert")
-    session["hs_submitted"] = True
     verified_iq = session.get("final_iq", 85)
     verified_level = session.get("final_level", 0)
-    score = Highscore(name=req.name, iq=verified_iq, level=verified_level)
+    score = Highscore(name=session["name"], iq=verified_iq, level=verified_level)
     db.add(score)
     db.commit()
+    session["hs_submitted"] = True
     return {"ok": True}
 
 @app.post("/api/kontakt")

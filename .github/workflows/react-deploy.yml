@@ -1,17 +1,29 @@
-# Baut das React-Frontend und deployed es auf GitHub Pages.
+# Baut die klassische Website und eine React-Vorschau und deployed beides auf GitHub Pages.
 #
 # Einmalig einrichten:
 #   GitHub → Repo → Settings → Pages → Source: "GitHub Actions" auswählen
 #
-# Danach läuft der Deploy automatisch bei jedem Push auf main,
-# wenn sich Dateien in web-react/ geändert haben.
+# Die klassische App bleibt unter der Hauptadresse. React liegt vorerst unter /react/,
+# bis die neue Oberfläche den Funktionsumfang der bestehenden App abdeckt.
 
-name: React-Frontend deployen
+name: IQ-Quiz veröffentlichen
 
 on:
   push:
     branches: [main]
     paths:
+      - 'index.html'
+      - 'app.js'
+      - 'i18n.js'
+      - 'style.css'
+      - 'datenschutz.html'
+      - 'impressum.html'
+      - 'download.html'
+      - 'manifest.json'
+      - 'service-worker.js'
+      - 'assets/**'
+      - 'downloads/**'
+      - 'screenshots/**'
       - 'web-react/**'
       - '.github/workflows/react-deploy.yml'
   workflow_dispatch:
@@ -46,11 +58,18 @@ jobs:
         working-directory: web-react
         run: npm run build
 
+      - name: Klassische Website und React-Vorschau zusammenstellen
+        run: |
+          mkdir -p site/react
+          cp index.html app.js i18n.js style.css datenschutz.html impressum.html download.html favicon.ico manifest.json service-worker.js site/
+          cp -R assets downloads screenshots site/
+          cp -R web-react/dist/. site/react/
+
       - uses: actions/configure-pages@v4
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: web-react/dist
+          path: site
 
   deploy:
     needs: build
