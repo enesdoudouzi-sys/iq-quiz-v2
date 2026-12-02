@@ -1,11 +1,8 @@
-Failed to create stream fd: Operation not permitted
-Failed to create stream fd: Operation not permitted
-Failed to create stream fd: Operation not permitted
 <div align="center">
 
 # 🧠 IQ Quiz
 
-**Full-Stack-Quiz-App mit 567 Fragen in 17 Kategorien, 3 Sprachen, 6 Jokern, Bestenliste und Tagesquiz.**
+**Full-Stack-Quiz-App mit 567 Fragen in 17 Kategorien, Fragen auf Deutsch, Englisch und Türkisch sowie einer Oberfläche in 7 Sprachen.**
 *(Unterhaltung, kein wissenschaftlicher IQ-Test.)*
 
 [![Live](https://img.shields.io/badge/Live-Spielen-2563eb?style=for-the-badge&logo=github)](https://enesdoudouzi-sys.github.io/iq-quiz-v2)
@@ -24,21 +21,23 @@ Failed to create stream fd: Operation not permitted
 
 ## 📖 Was die App macht
 
-- **567 Fragen** in 17 Kategorien, auf **Deutsch, Englisch und Türkisch**
+- **567 Fragen** in 17 Kategorien, Fragen auf **Deutsch, Englisch und Türkisch**; die klassische Oberfläche unterstützt **7 Sprachen**
 - Pro Runde **15 Fragen**, die immer schwerer werden, mit Timer
 - **6 Joker**, z. B. 50:50, Telefon, Publikum, Überspringen und Doppelte Chance
 - **IQ-Auswertung** am Ende
 - **Bestenliste:** gesamt und wöchentlich
 - **Tagesquiz:** Alle Spieler bekommen am selben Tag dieselben Fragen.
-- **Plattformen:** Website, Android-App (Google Play) und itch.io
+- **Plattformen:** Website, Android-App auf Basis von Capacitor und itch.io. Eine Veröffentlichung bei Google Play ist geplant.
 
 ## 🏗️ Architektur
 
 ```
 Handy-App / Website / itch.io   →   Server (REST-API)   →   Datenbank
- HTML, CSS, JavaScript             Python + FastAPI         PostgreSQL
- Capacitor (Android)               gehostet auf Render      (SQLite lokal)
+ HTML, CSS, JavaScript             Python + FastAPI         PostgreSQL via `DATABASE_URL`
+ Capacitor (Android)               gehostet auf Render      SQLite ohne `DATABASE_URL`
 ```
+
+`backend/database.py` verwendet `DATABASE_URL`, wenn die Variable gesetzt ist. Ohne sie wird `sqlite:///./iqquiz.db` verwendet. PostgreSQL eignet sich für eine dauerhafte Bereitstellung; die lokale SQLite-Datei auf einem flüchtigen Hosting-Dateisystem (z. B. im kostenlosen Render-Tarif) ist nicht dauerhaft.
 
 ### Der Weg einer Antwort (der wichtigste Ablauf)
 1. Der Spieler tippt auf „B“. `app.js` schickt eine **HTTP-POST-Anfrage** an `/api/antwort`.
@@ -51,7 +50,7 @@ Handy-App / Website / itch.io   →   Server (REST-API)   →   Datenbank
 iq-quiz-v2/
 ├── index.html, style.css      → Website: Inhalt (HTML) und Design (CSS)
 ├── app.js                     → Website: Logik (JavaScript, Spielablauf)
-├── i18n.js                    → Oberflächentexte in DE / EN / TR
+├── i18n.js                    → Oberflächentexte in 7 Sprachen
 ├── datenschutz.html …         → Rechtliche Seiten
 ├── www/                       → Android-App-Inhalt, automatisch erzeugt (npm run build:www)
 ├── scripts/build-www.mjs      → erzeugt www/ aus den Website-Dateien
@@ -75,14 +74,33 @@ iq-quiz-v2/
 |---|---|
 | Frontend | HTML5 · CSS3 · JavaScript · Service Worker (offline) |
 | Frontend (neu) | React · TypeScript · Tailwind CSS · Vite · Vitest |
-| Mobile | Capacitor (Android-App, AAB für Google Play) |
+| Mobile | Capacitor (Android-App; AAB-Build; Google-Play-Veröffentlichung geplant) |
 | Backend | Python · FastAPI · Pydantic · slowapi |
-| Datenbank | PostgreSQL (Produktion) · SQLite (lokal) · SQLAlchemy |
-| Hosting | Render (API) · GitHub Pages (Website) · itch.io |
+| Datenbank | PostgreSQL über `DATABASE_URL` · SQLite-Fallback · SQLAlchemy |
+| Deployment | Render-API-Endpunkt in der Client-Konfiguration · GitHub-Pages- und itch.io-Workflows |
 | DevOps | Docker (non-root, Health-Check) · docker-compose mit PostgreSQL · Helm-Chart für Kubernetes · CI-Pipeline (GitHub Actions) mit Image-Upload nach ghcr.io |
 | Observability | Strukturierte JSON-Logs (ohne IP-Adressen) · Prometheus-Metriken unter `/metrics` |
-| Qualität | pytest (18 Tests) · Vitest · Git-Branches und Pull Requests |
+| Qualität | pytest · Vitest · Git-Branches und Pull Requests |
 | KI | Entwickelt mit Claude Code (Agentic Coding) |
+
+## Tests und CI
+
+Die Test- und Build-Schritte sind in `.github/workflows/tests.yml` definiert:
+
+- Backend-Tests mit `pytest`, JavaScript-Syntaxprüfung und Prüfung, ob `www/` aktuell ist
+- React-Tests mit Vitest und TypeScript-/Vite-Build
+- Docker-Build mit Health-Check sowie Helm-Lint und Manifest-Render
+
+Nach einem erfolgreichen Push auf `main` veröffentlicht der Workflow das Backend-Image in der GitHub Container Registry.
+
+Das sind konfigurierte Prüfungen, keine Aussage über das Ergebnis des letzten Workflow-Laufs. Den aktuellen Status zeigt der Actions-Tab des Repositorys. Für das klassische JavaScript gibt es eine Syntaxprüfung; für Python ist kein separater Linter konfiguriert.
+
+## Bekannte Grenzen
+
+- Ohne `DATABASE_URL` nutzt das Backend eine lokale SQLite-Datei. Dauerhafte Bestenlisten und Spielstände setzen eine persistente Datenbank voraus.
+- Tabellen werden beim Start mit SQLAlchemy `create_all` angelegt. Eine versionierte Datenbankmigration ist im Repository nicht eingerichtet.
+- Das React-Frontend ist eine Vorschau unter `/react/`; die klassische Website bleibt bis zur Funktionsparität die Hauptoberfläche. React unterstützt derzeit drei Oberflächensprachen.
+- Die Android-App basiert auf Capacitor. Die Veröffentlichung bei Google Play ist geplant; ein veröffentlichter Play-Store-Status wird hier nicht behauptet.
 
 ## 💡 Wichtige technische Entscheidungen
 
@@ -164,16 +182,16 @@ Blöcke, die nur auf die Website gehören, stehen in `index.html` zwischen `<!--
 
 ## 🗺️ Roadmap
 
-- [x] Website, Android-App, itch.io
+- [x] Website, Capacitor-Android-Build und Deployment-Workflows für GitHub Pages und itch.io eingerichtet
 - [x] 567 Fragen in 3 Sprachen, Tests, Sicherheit
-- [ ] Google Play: geschlossener Test (12 Tester, 14 Tage), danach öffentlich
+- [ ] Veröffentlichung der Android-App bei Google Play
 - [ ] Dauerhafte Datenbank (Neon/Postgres) aktivieren
 - [ ] Neues Frontend in React + TypeScript live schalten
 - [ ] Spieler-Login mit Supabase
 - [x] Docker + docker-compose (Backend + PostgreSQL)
 - [x] Helm-Chart für Kubernetes, JSON-Logs, Prometheus-Metriken
 - [ ] Cloudflare, n8n-Automatisierung
-- [ ] GitHub Actions aktiv (wartet auf Freischaltung des Kontos)
+- [x] GitHub-Actions-Workflows für Tests, Builds und Deployments eingerichtet
 
 ---
 

@@ -1,5 +1,5 @@
 ═══════════════════════════════════════════════════════════════
-  GOOGLE PLAY STORE – APP LISTING TEXTE
+  GOOGLE PLAY STORE – APP LISTING TEXTE (ENTWURF; NOCH NICHT VERÖFFENTLICHT)
   App: IQ Test | com.enesdoudouzi.iqtest
 ═══════════════════════════════════════════════════════════════
 
@@ -26,7 +26,7 @@ Wichtig: Dieses Quiz dient der Unterhaltung. Der angezeigte Quiz-IQ ist kein wis
 
 🧠 FEATURES:
 
-▶ 540 Fragen aus 17 Kategorien
+▶ 567 Fragen aus 17 Kategorien (Fragen auf Deutsch, Englisch und Türkisch)
    • Allgemeinwissen
    • Geschichte
    • Wissenschaft
@@ -63,8 +63,9 @@ Wichtig: Dieses Quiz dient der Unterhaltung. Der angezeigte Quiz-IQ ist kein wis
 🎮 SPIELMODI:
    Normal, Time-Attack, Lernen und Endless.
 
-🌍 7 SPRACHEN:
+🌍 7 SPRACHEN FÜR DIE OBERFLÄCHE:
    Deutsch, Englisch, Türkisch, Französisch, Spanisch, Portugiesisch, Arabisch
+   Die Fragen selbst sind derzeit auf Deutsch, Englisch und Türkisch verfügbar.
 
 💎 PREMIUM (optional, einmaliger Kauf, kein Abo):
    Werbefrei für immer und goldenes Premium-Abzeichen. Zusätzlich gibt es ein optionales Joker-Pack.
@@ -92,7 +93,7 @@ Please note: this quiz is for entertainment. The displayed quiz IQ is not a scie
 
 🧠 FEATURES:
 
-▶ 540 questions across 17 categories
+▶ 567 questions across 17 categories (question content in German, English and Turkish)
    • General Knowledge
    • History
    • Science
@@ -129,8 +130,9 @@ Please note: this quiz is for entertainment. The displayed quiz IQ is not a scie
 🎮 GAME MODES:
    Normal, Time-Attack, Learning and Endless.
 
-🌍 7 LANGUAGES:
+🌍 7 INTERFACE LANGUAGES:
    German, English, Turkish, French, Spanish, Portuguese, Arabic
+   Questions are currently available in German, English and Turkish.
 
 💎 PREMIUM (optional, one-time purchase, no subscription):
    Ad-free forever and a golden Premium badge. An optional joker pack is also available.
@@ -179,19 +181,9 @@ Feature Graphic (1024x500 px):
 → Dunkler Hintergrund, grosses Gehirn-Logo, "IQ Quiz" Text
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  RELEASE NOTES (Was ist neu in Version 1.2)
+  VERSION-SPEZIFISCHE RELEASE NOTES
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-DE:
-• Echte Käufe über Google Play (Premium, Joker-Pack)
-• Neue Hinweise: Unterhaltung, kein wissenschaftlicher IQ-Test
-• Überarbeitete Datenschutzerklärung
-• Korrekturen bei deutschen Texten (Umlaute)
-
-EN:
-• Real purchases via Google Play (Premium, joker pack)
-• New notes: entertainment, not a scientific IQ test
-• Updated privacy policy
-• Fixes to German texts
+Die Release Notes erst bei der Einreichung für die tatsächlich enthaltene Version und ihre geprüften Änderungen ergänzen.
 
 ═══════════════════════════════════════════════════════════════
