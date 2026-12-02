@@ -1,4 +1,4 @@
-# Release-Checkliste Google Play (Version 1.3)
+# Release-Checkliste Google Play
 
 Alles hier braucht deine Konten oder Entscheidungen. Der Code ist dafür vorbereitet.
 
@@ -41,7 +41,7 @@ Kontaktformular im Impressum ist eingebaut (`POST /api/kontakt`). Nachrichten ab
 - RevenueCat: DPA unter revenuecat.com/dpa akzeptieren.
 - Danach in `datenschutz.html` prüfen, ob „Speicherdauer" und „Verträge nach Art. 28" für dich stimmen, sonst anpassen.
 
-## 5. Keystore (Passwort „iqtest2024" ist öffentlich)
+## 5. Keystore (früheres Passwort war öffentlich)
 
 Neuen Upload-Key erzeugen, Passwort im Passwort-Manager speichern:
 ```
