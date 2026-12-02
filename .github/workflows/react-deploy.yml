@@ -1,0 +1,83 @@
+# Baut die klassische Website und eine React-Vorschau und deployed beides auf GitHub Pages.
+#
+# Einmalig einrichten:
+#   GitHub → Repo → Settings → Pages → Source: "GitHub Actions" auswählen
+#
+# Die klassische App bleibt unter der Hauptadresse. React liegt vorerst unter /react/,
+# bis die neue Oberfläche den Funktionsumfang der bestehenden App abdeckt.
+
+name: IQ-Quiz veröffentlichen
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'app.js'
+      - 'i18n.js'
+      - 'style.css'
+      - 'datenschutz.html'
+      - 'impressum.html'
+      - 'download.html'
+      - 'manifest.json'
+      - 'service-worker.js'
+      - 'assets/**'
+      - 'downloads/**'
+      - 'screenshots/**'
+      - 'web-react/**'
+      - '.github/workflows/react-deploy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Nur ein Deploy gleichzeitig; laufende Deploys nicht abbrechen.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: web-react/package-lock.json
+
+      - name: Abhängigkeiten installieren
+        working-directory: web-react
+        run: npm ci
+
+      - name: Bauen
+        working-directory: web-react
+        run: npm run build
+
+      - name: Klassische Website und React-Vorschau zusammenstellen
+        run: |
+          mkdir -p site/react
+          cp index.html app.js i18n.js style.css datenschutz.html impressum.html download.html favicon.ico manifest.json service-worker.js site/
+          cp -R assets downloads screenshots site/
+          cp -R web-react/dist/. site/react/
+
+      - uses: actions/configure-pages@v4
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Auf GitHub Pages deployen
+        id: deployment
+        uses: actions/deploy-pages@v4
