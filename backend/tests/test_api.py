@@ -214,6 +214,10 @@ def test_ip_hinter_vertrauenswuerdigem_proxy(client, monkeypatch):
         "192.0.2.10",
         {"x-forwarded-for": "6.6.6.6, 203.0.113.7, 192.0.2.11"},
     )) == "203.0.113.7"
+    assert main.client_ip(R(
+        "192.0.2.10",
+        {"x-forwarded-for": "203.0.113.7,,192.0.2.11"},
+    )) == "192.0.2.10"
 
 
 def test_rate_limit_ignoriert_gefaelschte_forwarded_header(client):

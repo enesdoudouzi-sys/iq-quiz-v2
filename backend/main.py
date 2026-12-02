@@ -56,8 +56,11 @@ def client_ip(request: Request) -> str:
         return peer
 
     fwd = request.headers.get("x-forwarded-for", "")
+    teile = fwd.split(",") if fwd.strip() else []
+    if any(not wert.strip() for wert in teile):
+        return peer
     try:
-        weitergeleitet = [_ip.ip_address(wert.strip()) for wert in fwd.split(",") if wert.strip()]
+        weitergeleitet = [_ip.ip_address(wert.strip()) for wert in teile]
     except ValueError:
         return peer
 
