@@ -111,7 +111,9 @@ Alles im Browser kann der Nutzer lesen. Deshalb schickt der Server nur Frage und
 Jedes Spiel bekommt eine Session-ID. Ein Ergebnis lässt sich nur mit einer gültigen Session und einmal pro Spiel eintragen. Punktzahl und Anzeigename kommen aus der Session, nicht aus der Anfrage. Tagesquiz-Ergebnisse können nur in die Tages-Bestenliste und normale Ergebnisse nur in die Gesamt-Bestenliste eingetragen werden. Nach der ersten falschen Antwort wird die Punktzahl eingefroren.
 
 **Rate-Limit**
-`slowapi` zählt die Anfragen pro IP-Adresse, z. B. höchstens 10 Spielstarts pro Minute. Bei mehr kommt der Fehler 429. Die IP kommt aus dem letzten Eintrag von `X-Forwarded-For`, den Render setzt, und lässt sich deshalb nicht fälschen. Hinter Cloudflare gilt `CF-Connecting-IP`, aber nur bei Anfragen, die nachweislich von Cloudflare kommen.
+`slowapi` zählt die Anfragen pro Client-IP, z. B. höchstens 10 Spielstarts pro Minute. Weitergeleitete Header werden nur ausgewertet, wenn die direkte Gegenstelle im vertrauenswürdigen Proxy-Netz liegt. Cloudflare-Netze sind vorkonfiguriert; weitere Proxy-CIDRs müssen in `TRUSTED_PROXY_IPS` als kommaseparierte Liste eingetragen werden. Die `X-Forwarded-For`-Kette wird von rechts nach links ausgewertet; `CF-Connecting-IP` wird nur bei einem nachgewiesenen Cloudflare-Hop verwendet. Ohne passende Proxy-Konfiguration werden Forwarded-Header ignoriert und die direkte Gegenstelle verwendet. Für Deployments hinter einem weiteren Proxy dessen tatsächliche CIDRs aus der Hosting-Konfiguration übernehmen, keine beliebigen oder pauschal breiten Netze eintragen.
+
+Im Helm-Chart lässt sich dieselbe Einstellung über `trustedProxyIps` setzen. Hinter einem Reverse Proxy ohne passende CIDR-Konfiguration kann die Rate-Limitierung alle Anfragen unter der Proxy-Adresse zusammenfassen; vor dem Produktiveinsatz daher den direkten Proxy-Hop des Hosters verifizieren und konfigurieren.
 
 **Faire Fragen**
 Die Antworten werden zufällig gemischt, die Schwierigkeit steigt im Lauf der Runde. Das Tagesquiz nutzt einen Seed aus dem Datum: Alle bekommen dieselben Fragen, ohne dass etwas gespeichert werden muss.

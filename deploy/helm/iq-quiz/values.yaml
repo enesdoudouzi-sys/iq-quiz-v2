@@ -16,6 +16,10 @@ secret:
 
 logLevel: INFO
 
+# Vertrauenswürdige Proxy-CIDRs für X-Forwarded-For (kommasepariert).
+# Cloudflare-Netze werden im Backend bereits berücksichtigt.
+trustedProxyIps: ""
+
 service:
   type: ClusterIP
   port: 80
