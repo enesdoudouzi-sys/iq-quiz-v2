@@ -1,6 +1,3 @@
-Failed to create stream fd: Operation not permitted
-Failed to create stream fd: Operation not permitted
-Failed to create stream fd: Operation not permitted
 <div align="center">
 
 # 🧠 IQ Quiz
@@ -30,14 +27,14 @@ Failed to create stream fd: Operation not permitted
 - **IQ-Auswertung** am Ende
 - **Bestenliste:** gesamt und wöchentlich
 - **Tagesquiz:** Alle Spieler bekommen am selben Tag dieselben Fragen.
-- **Plattformen:** Website, Android-App (Google Play) und itch.io
+- **Plattformen:** Website, Android-App (Capacitor; Google-Play-Veröffentlichung noch geplant) und itch.io
 
 ## 🏗️ Architektur
 
 ```
 Handy-App / Website / itch.io   →   Server (REST-API)   →   Datenbank
- HTML, CSS, JavaScript             Python + FastAPI         PostgreSQL
- Capacitor (Android)               gehostet auf Render      (SQLite lokal)
+ HTML, CSS, JavaScript             Python + FastAPI         PostgreSQL (wenn konfiguriert)
+ Capacitor (Android)               gehostet auf Render      SQLite als lokaler Fallback
 ```
 
 ### Der Weg einer Antwort (der wichtigste Ablauf)
@@ -75,13 +72,13 @@ iq-quiz-v2/
 |---|---|
 | Frontend | HTML5 · CSS3 · JavaScript · Service Worker (offline) |
 | Frontend (neu) | React · TypeScript · Tailwind CSS · Vite · Vitest |
-| Mobile | Capacitor (Android-App, AAB für Google Play) |
+| Mobile | Capacitor (Android-App; AAB-Build) |
 | Backend | Python · FastAPI · Pydantic · slowapi |
-| Datenbank | PostgreSQL (Produktion) · SQLite (lokal) · SQLAlchemy |
+| Datenbank | PostgreSQL über `DATABASE_URL` · SQLite als Fallback · SQLAlchemy |
 | Hosting | Render (API) · GitHub Pages (Website) · itch.io |
 | DevOps | Docker (non-root, Health-Check) · docker-compose mit PostgreSQL · Helm-Chart für Kubernetes · CI-Pipeline (GitHub Actions) mit Image-Upload nach ghcr.io |
 | Observability | Strukturierte JSON-Logs (ohne IP-Adressen) · Prometheus-Metriken unter `/metrics` |
-| Qualität | pytest (18 Tests) · Vitest · Git-Branches und Pull Requests |
+| Qualität | pytest · Vitest · Git-Branches und Pull Requests |
 | KI | Entwickelt mit Claude Code (Agentic Coding) |
 
 ## 💡 Wichtige technische Entscheidungen
@@ -164,7 +161,7 @@ Blöcke, die nur auf die Website gehören, stehen in `index.html` zwischen `<!--
 
 ## 🗺️ Roadmap
 
-- [x] Website, Android-App, itch.io
+- [x] Website, Android-App (Capacitor), itch.io
 - [x] 567 Fragen in 3 Sprachen, Tests, Sicherheit
 - [ ] Google Play: geschlossener Test (12 Tester, 14 Tage), danach öffentlich
 - [ ] Dauerhafte Datenbank (Neon/Postgres) aktivieren
