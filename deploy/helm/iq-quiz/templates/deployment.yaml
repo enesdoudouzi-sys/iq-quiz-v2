@@ -39,6 +39,8 @@ spec:
               value: {{ .Values.logLevel | quote }}
             - name: METRICS_OFFEN    # /metrics ist im Cluster nur intern erreichbar
               value: "true"
+            - name: TRUSTED_PROXY_IPS
+              value: {{ .Values.trustedProxyIps | quote }}
           envFrom:
             - secretRef:
                 name: {{ include "iq-quiz.secretName" . }}

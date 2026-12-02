@@ -178,21 +178,63 @@ def test_start_englisch(client):
 
 def test_ip_nicht_faelschbar(client):
     c, main = client
-    class R:  # einfacher Ersatz fuer Request
-        headers = {"x-forwarded-for": "1.2.3.4, 9.9.9.9"}
-        client = None
-    assert main.client_ip(R()) == "9.9.9.9"
-
-
-def test_ip_hinter_cloudflare(client):
-    c, main = client
+    from types import SimpleNamespace
     class R:
-        client = None
-        def __init__(self, h): self.headers = h
-    # echte Anfrage ueber Cloudflare
-    assert main.client_ip(R({"x-forwarded-for": "5.5.5.5, 104.16.1.1", "cf-connecting-ip": "5.5.5.5"})) == "5.5.5.5"
-    # direkter Angriff mit gefaelschtem Header wird ignoriert
-    assert main.client_ip(R({"x-forwarded-for": "9.9.9.9", "cf-connecting-ip": "1.1.1.1"})) == "9.9.9.9"
+        headers = {"x-forwarded-for": "1.2.3.4, 9.9.9.9", "cf-connecting-ip": "5.5.5.5"}
+        client = SimpleNamespace(host="198.51.100.10")
+    assert main.client_ip(R()) == "198.51.100.10"
+
+
+def test_ungueltige_proxy_cidr_wird_nicht_ignoriert(client, monkeypatch):
+    c, main = client
+    monkeypatch.setenv("TRUSTED_PROXY_IPS", "keine-cidr")
+    with pytest.raises(ValueError, match="Ungueltiger Eintrag in TRUSTED_PROXY_IPS"):
+        main._vertrauenswuerdige_proxy_netze()
+
+
+def test_ip_hinter_vertrauenswuerdigem_proxy(client, monkeypatch):
+    c, main = client
+    from ipaddress import ip_network
+    from types import SimpleNamespace
+    monkeypatch.setattr(main, "_TRUSTED_PROXY_NETZE", (
+        ip_network("192.0.2.0/24"),
+        *main._CF_NETZE,
+    ))
+    class R:
+        def __init__(self, host, headers):
+            self.client = SimpleNamespace(host=host)
+            self.headers = headers
+    # Ein vertrauenswuerdiger Proxy haengt seine vorgelagerte Adresse an die Kette.
+    assert main.client_ip(R(
+        "192.0.2.10",
+        {"x-forwarded-for": "5.5.5.5, 104.16.1.1", "cf-connecting-ip": "5.5.5.5"},
+    )) == "5.5.5.5"
+    # Vom Client gesetzte linke XFF-Werte werden beim Rechts-nach-links-Lesen ignoriert.
+    assert main.client_ip(R(
+        "192.0.2.10",
+        {"x-forwarded-for": "6.6.6.6, 203.0.113.7, 192.0.2.11"},
+    )) == "203.0.113.7"
+
+
+def test_rate_limit_ignoriert_gefaelschte_forwarded_header(client):
+    c, main = client
+    main.limiter.enabled = True
+    try:
+        for i in range(10):
+            r = c.post(
+                "/api/start",
+                headers={"X-Forwarded-For": f"198.51.100.{i + 1}"},
+                json={"name": "Tester"},
+            )
+            assert r.status_code == 200
+        r = c.post(
+            "/api/start",
+            headers={"X-Forwarded-For": "203.0.113.99"},
+            json={"name": "Tester"},
+        )
+        assert r.status_code == 429
+    finally:
+        main.limiter.enabled = False
 
 
 def test_spiel_ueberlebt_neustart(client):

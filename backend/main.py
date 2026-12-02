@@ -26,23 +26,60 @@ _CF_NETZE = [_ip.ip_network(n) for n in (
     "2606:4700::/32", "2803:f800::/32", "2405:b500::/32", "2405:8100::/32",
     "2a06:98c0::/29", "2c0f:f248::/32")]
 
-def _ist_cloudflare(adr: str) -> bool:
+def _liegt_in_netzen(adr, netze) -> bool:
     try:
         a = _ip.ip_address(adr)
-        return any(a in n for n in _CF_NETZE)
+        return any(a.version == n.version and a in n for n in netze)
     except ValueError:
         return False
 
+def _vertrauenswuerdige_proxy_netze():
+    netze = list(_CF_NETZE)
+    konfiguriert = os.environ.get("TRUSTED_PROXY_IPS", "")
+    for eintrag in konfiguriert.split(","):
+        eintrag = eintrag.strip()
+        if eintrag:
+            try:
+                netze.append(_ip.ip_network(eintrag, strict=False))
+            except ValueError as exc:
+                raise ValueError(f"Ungueltiger Eintrag in TRUSTED_PROXY_IPS: {eintrag}") from exc
+    return tuple(netze)
+
+_TRUSTED_PROXY_NETZE = _vertrauenswuerdige_proxy_netze()
+
 def client_ip(request: Request) -> str:
-    # Render haengt die IP des Absenders hinten an X-Forwarded-For an (nicht faelschbar).
-    # Ist dieser Absender Cloudflare, steht die echte Nutzer-IP in CF-Connecting-IP.
-    # Kommt die Anfrage nicht von Cloudflare, wird CF-Connecting-IP ignoriert.
+    # Forwarded-Header sind nur vertrauenswuerdig, wenn die direkte Gegenstelle
+    # ein konfigurierter Proxy ist. Unbekannte oder fehlerhafte IPs fallen auf
+    # die Socket-Gegenstelle zurueck.
+    peer = request.client.host if request.client else get_remote_address(request)
+    if not _liegt_in_netzen(peer, _TRUSTED_PROXY_NETZE):
+        return peer
+
     fwd = request.headers.get("x-forwarded-for", "")
-    absender = fwd.split(",")[-1].strip() or get_remote_address(request)
+    try:
+        weitergeleitet = [_ip.ip_address(wert.strip()) for wert in fwd.split(",") if wert.strip()]
+    except ValueError:
+        return peer
+
     cf = request.headers.get("cf-connecting-ip", "").strip()
-    if cf and _ist_cloudflare(absender):
-        return cf
-    return absender
+    letzter_hop = weitergeleitet[-1] if weitergeleitet else peer
+    if cf and (
+        _liegt_in_netzen(peer, _CF_NETZE)
+        or _liegt_in_netzen(letzter_hop, _CF_NETZE)
+    ):
+        try:
+            return str(_ip.ip_address(cf))
+        except ValueError:
+            pass
+
+    # X-Forwarded-For wird von rechts gelesen: vertrauenswuerdige Proxies
+    # ueberspringen, die erste nicht vertrauenswuerdige Adresse ist der Client.
+    client = _ip.ip_address(peer)
+    for adresse in reversed(weitergeleitet):
+        client = adresse
+        if not _liegt_in_netzen(adresse, _TRUSTED_PROXY_NETZE):
+            break
+    return str(client)
 
 limiter = Limiter(key_func=client_ip)
 app = FastAPI(title="IQ Quiz API", docs_url=None, redoc_url=None)
