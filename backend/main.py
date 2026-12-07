@@ -34,7 +34,7 @@ def _liegt_in_netzen(adr, netze) -> bool:
         return False
 
 def _vertrauenswuerdige_proxy_netze():
-    netze = list(_CF_NETZE)
+    netze = []
     konfiguriert = os.environ.get("TRUSTED_PROXY_IPS", "")
     for eintrag in konfiguriert.split(","):
         eintrag = eintrag.strip()

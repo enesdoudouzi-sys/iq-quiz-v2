@@ -16,8 +16,8 @@ secret:
 
 logLevel: INFO
 
-# Vertrauenswürdige Proxy-CIDRs für X-Forwarded-For (kommasepariert).
-# Cloudflare-Netze werden im Backend bereits berücksichtigt.
+# Vertrauenswürdige Proxy-CIDRs für Forwarded-Header (kommasepariert).
+# Keine Provider-Netze voreingestellt; tatsächliche CIDRs aus dem Deployment übernehmen.
 trustedProxyIps: ""
 
 service:

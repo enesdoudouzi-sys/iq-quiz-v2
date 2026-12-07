@@ -185,6 +185,28 @@ def test_ip_nicht_faelschbar(client):
     assert main.client_ip(R()) == "198.51.100.10"
 
 
+@pytest.mark.parametrize("konfiguriert", [None, ""])
+def test_proxy_netze_muessen_explizit_konfiguriert_sein(client, monkeypatch, konfiguriert):
+    c, main = client
+    from ipaddress import ip_network
+    from types import SimpleNamespace
+    if konfiguriert is None:
+        monkeypatch.delenv("TRUSTED_PROXY_IPS", raising=False)
+    else:
+        monkeypatch.setenv("TRUSTED_PROXY_IPS", konfiguriert)
+    monkeypatch.setattr(main, "_TRUSTED_PROXY_NETZE", main._vertrauenswuerdige_proxy_netze())
+    assert main._TRUSTED_PROXY_NETZE == ()
+
+    class R:
+        headers = {"x-forwarded-for": "203.0.113.7", "cf-connecting-ip": "203.0.113.8"}
+        client = SimpleNamespace(host="104.16.1.10")
+
+    assert main.client_ip(R()) == "104.16.1.10"
+
+    monkeypatch.setenv("TRUSTED_PROXY_IPS", "192.0.2.0/24")
+    assert main._vertrauenswuerdige_proxy_netze() == (ip_network("192.0.2.0/24"),)
+
+
 def test_ungueltige_proxy_cidr_wird_nicht_ignoriert(client, monkeypatch):
     c, main = client
     monkeypatch.setenv("TRUSTED_PROXY_IPS", "keine-cidr")
@@ -198,7 +220,6 @@ def test_ip_hinter_vertrauenswuerdigem_proxy(client, monkeypatch):
     from types import SimpleNamespace
     monkeypatch.setattr(main, "_TRUSTED_PROXY_NETZE", (
         ip_network("192.0.2.0/24"),
-        *main._CF_NETZE,
     ))
     class R:
         def __init__(self, host, headers):
