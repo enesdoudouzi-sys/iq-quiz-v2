@@ -55,6 +55,13 @@ def client_ip(request: Request) -> str:
     if not _liegt_in_netzen(peer, _TRUSTED_PROXY_NETZE):
         return peer
 
+    cf = request.headers.get("cf-connecting-ip", "").strip()
+    if cf and _liegt_in_netzen(peer, _CF_NETZE):
+        try:
+            return str(_ip.ip_address(cf))
+        except ValueError:
+            pass
+
     fwd = request.headers.get("x-forwarded-for", "")
     teile = fwd.split(",") if fwd.strip() else []
     if any(not wert.strip() for wert in teile):
@@ -64,11 +71,9 @@ def client_ip(request: Request) -> str:
     except ValueError:
         return peer
 
-    cf = request.headers.get("cf-connecting-ip", "").strip()
     letzter_hop = weitergeleitet[-1] if weitergeleitet else peer
     if cf and (
-        _liegt_in_netzen(peer, _CF_NETZE)
-        or _liegt_in_netzen(letzter_hop, _CF_NETZE)
+        _liegt_in_netzen(letzter_hop, _CF_NETZE)
     ):
         try:
             return str(_ip.ip_address(cf))

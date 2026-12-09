@@ -241,6 +241,21 @@ def test_ip_hinter_vertrauenswuerdigem_proxy(client, monkeypatch):
     )) == "192.0.2.10"
 
 
+def test_cf_connecting_ip_gilt_bei_malformed_xff_vom_trusted_cloudflare_peer(client, monkeypatch):
+    c, main = client
+    from types import SimpleNamespace
+    monkeypatch.setattr(main, "_TRUSTED_PROXY_NETZE", tuple(main._CF_NETZE))
+
+    class R:
+        headers = {
+            "x-forwarded-for": "203.0.113.7,,192.0.2.11",
+            "cf-connecting-ip": "198.51.100.25",
+        }
+        client = SimpleNamespace(host="104.16.1.10")
+
+    assert main.client_ip(R()) == "198.51.100.25"
+
+
 def test_rate_limit_ignoriert_gefaelschte_forwarded_header(client):
     c, main = client
     main.limiter.enabled = True
